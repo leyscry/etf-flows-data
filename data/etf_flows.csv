@@ -64,6 +64,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,ACWI,0.0,estimated
 2026-12-09,ACWI,0.0,estimated
 2026-12-10,ACWI,0.0,estimated
+2026-12-11,ACWI,0.0,estimated
 2026-01-02,AGG,-8279999.999999999,
 2026-01-05,AGG,-49700000.0,
 2026-01-06,AGG,24870000.0,
@@ -225,9 +226,11 @@ date,ticker,flow_usd,flow_type
 2026-12-08,AIQ,0.0,estimated
 2026-12-09,AIQ,460097.6187553406,estimated
 2026-12-10,AIQ,0.0,estimated
+2026-12-11,AIQ,-193946.94675445557,estimated
 2026-09-12,ARKB,,estimated
 2026-11-25,ARKB,-444486016.998291,estimated
 2026-12-03,ARKB,-44729401.55029297,estimated
+2026-12-11,ARKB,32065600.624084473,estimated
 2026-01-02,ARKK,,
 2026-01-05,ARKK,-188530000.0,
 2026-01-06,ARKK,-67140000.0,
@@ -474,6 +477,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,ASHR,7534999.847412109,estimated
 2026-12-09,ASHR,0.0,estimated
 2026-12-10,ASHR,9030000.114440918,estimated
+2026-12-11,ASHR,4480500.12588501,estimated
 2026-09-12,BIL,,estimated
 2026-09-14,BIL,135420000.0,estimated
 2026-09-15,BIL,0.0,estimated
@@ -522,9 +526,11 @@ date,ticker,flow_usd,flow_type
 2026-12-02,BIL,265944898.22387695,estimated
 2026-12-03,BIL,-367428006.1340332,estimated
 2026-12-10,BIL,1087578314.5141602,estimated
+2026-12-11,BIL,0.0,estimated
 2026-09-12,BITB,,estimated
 2026-11-25,BITB,-141352851.9821167,estimated
 2026-12-03,BITB,-47281199.87487793,estimated
+2026-12-11,BITB,-47433998.87084961,estimated
 2026-01-02,BKLN,,
 2026-01-05,BKLN,8390000.0,
 2026-01-06,BKLN,67150000.0,
@@ -891,10 +897,12 @@ date,ticker,flow_usd,flow_type
 2026-10-14,BND,2851947111.5112305,estimated
 2026-11-25,BND,1804319961.5478516,estimated
 2026-12-03,BND,77786495.97167969,estimated
+2026-12-11,BND,562875000.0,estimated
 2026-09-12,BNDX,,estimated
 2026-10-14,BNDX,839508761.0405884,estimated
 2026-11-25,BNDX,205953531.3978958,estimated
 2026-12-03,BNDX,-303329943.3407669,estimated
+2026-12-11,BNDX,8511878.171150208,estimated
 2026-09-12,BNO,,estimated
 2026-09-14,BNO,-12273999.786376951,estimated
 2026-09-15,BNO,0.0,estimated
@@ -955,6 +963,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,BNO,-9004499.816894531,estimated
 2026-12-08,BNO,-8912999.725341797,estimated
 2026-12-10,BNO,-2943499.9465942383,estimated
+2026-12-11,BNO,0.0,estimated
 2026-09-12,BOTZ,,estimated
 2026-09-14,BOTZ,-3293670.1260375977,estimated
 2026-09-15,BOTZ,0.0,estimated
@@ -1020,13 +1029,16 @@ date,ticker,flow_usd,flow_type
 2026-12-08,BOTZ,15595967.857704163,estimated
 2026-12-09,BOTZ,0.0,estimated
 2026-12-10,BOTZ,313733.51921081543,estimated
+2026-12-11,BOTZ,233564.19061088562,estimated
 2026-09-12,BSOL,,estimated
 2026-11-25,BSOL,32013299.8752594,estimated
 2026-12-03,BSOL,-6560399.8374938965,estimated
+2026-12-11,BSOL,-2447999.954223633,estimated
 2026-09-12,BWX,,estimated
 2026-10-14,BWX,-4216999.816894531,estimated
 2026-11-25,BWX,53012499.80926514,estimated
 2026-12-03,BWX,14685999.67956543,estimated
+2026-12-11,BWX,33455999.755859375,estimated
 2026-09-12,CIBR,,estimated
 2026-09-14,CIBR,0.0,estimated
 2026-09-15,CIBR,0.0,estimated
@@ -1092,6 +1104,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,CIBR,0.0,estimated
 2026-12-09,CIBR,0.0,estimated
 2026-12-10,CIBR,0.0,estimated
+2026-12-11,CIBR,-15931499.862670898,estimated
 2026-09-12,COPX,,estimated
 2026-09-14,COPX,10073385.911102297,estimated
 2026-09-15,COPX,0.0,estimated
@@ -1147,6 +1160,7 @@ date,ticker,flow_usd,flow_type
 2026-12-04,COPX,91369.40913391113,estimated
 2026-12-08,COPX,-14374470.337715149,estimated
 2026-12-10,COPX,-4765948.374328613,estimated
+2026-12-11,COPX,7969088.220214844,estimated
 2026-09-12,CPER,,estimated
 2026-09-14,CPER,1959000.015258789,estimated
 2026-09-15,CPER,0.0,estimated
@@ -1204,6 +1218,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,CPER,0.0,estimated
 2026-12-08,CPER,0.0,estimated
 2026-12-10,CPER,0.0,estimated
+2026-12-11,CPER,-3274000.1678466797,estimated
 2026-09-12,DBC,,estimated
 2026-09-14,DBC,0.0,estimated
 2026-09-15,DBC,0.0,estimated
@@ -1258,6 +1273,7 @@ date,ticker,flow_usd,flow_type
 2026-12-03,DBC,-2998999.9771118164,estimated
 2026-12-08,DBC,-73850002.28881836,estimated
 2026-12-10,DBC,-4459499.931335449,estimated
+2026-12-11,DBC,0.0,estimated
 2026-01-02,DIA,96100000.0,
 2026-01-05,DIA,-290240000.0,
 2026-01-06,DIA,1689400000.0,
@@ -1399,6 +1415,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,DIA,152255996.70410156,estimated
 2026-12-09,DIA,50751998.90136719,estimated
 2026-12-10,DIA,0.0,estimated
+2026-12-11,DIA,172052995.30029297,estimated
 2026-09-12,DXJ,,estimated
 2026-09-14,DXJ,0.0,estimated
 2026-09-15,DXJ,0.0,estimated
@@ -1464,6 +1481,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,DXJ,0.0,estimated
 2026-12-09,DXJ,0.0,estimated
 2026-12-10,DXJ,61592999.839782715,estimated
+2026-12-11,DXJ,11412000.274658203,estimated
 2026-09-12,ECH,,estimated
 2026-09-14,ECH,0.0,estimated
 2026-09-15,ECH,-1959000.015258789,estimated
@@ -1529,6 +1547,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,ECH,0.0,estimated
 2026-12-09,ECH,0.0,estimated
 2026-12-10,ECH,0.0,estimated
+2026-12-11,ECH,-5116500.091552734,estimated
 2026-01-02,EEM,,
 2026-01-05,EEM,,
 2026-01-06,EEM,352710000.0,
@@ -1690,6 +1709,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EEM,0.0,estimated
 2026-12-09,EEM,0.0,estimated
 2026-12-10,EEM,0.0,estimated
+2026-12-11,EEM,0.0,estimated
 2026-01-02,EFA,,
 2026-01-05,EFA,,
 2026-01-06,EFA,,
@@ -1851,6 +1871,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EIDO,0.0,estimated
 2026-12-09,EIDO,0.0,estimated
 2026-12-10,EIDO,0.0,estimated
+2026-12-11,EIDO,0.0,estimated
 2026-01-02,EMB,,
 2026-01-05,EMB,32960000.0,
 2026-01-06,EMB,-77070000.0,
@@ -2012,9 +2033,11 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EMB,-198285993.95751953,estimated
 2026-12-09,EMB,-225324993.13354492,estimated
 2026-12-10,EMB,0.0,estimated
+2026-12-11,EMB,0.0,estimated
 2026-09-12,EMLC,,estimated
 2026-11-25,EMLC,-132137497.9019165,estimated
 2026-12-03,EMLC,-71760000.22888184,estimated
+2026-12-11,EMLC,0.0,estimated
 2026-09-12,EMXC,,estimated
 2026-09-14,EMXC,0.0,estimated
 2026-09-15,EMXC,0.0,estimated
@@ -2080,6 +2103,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EMXC,0.0,estimated
 2026-12-09,EMXC,0.0,estimated
 2026-12-10,EMXC,0.0,estimated
+2026-12-11,EMXC,0.0,estimated
 2026-09-12,EPI,,estimated
 2026-09-14,EPI,0.0,estimated
 2026-09-15,EPI,-33720001.220703125,estimated
@@ -2145,12 +2169,15 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EPI,0.0,estimated
 2026-12-09,EPI,0.0,estimated
 2026-12-10,EPI,0.0,estimated
+2026-12-11,EPI,0.0,estimated
 2026-09-12,ETHA,,estimated
 2026-11-25,ETHA,-13456707504.187683,estimated
 2026-12-03,ETHA,-249180803.22265625,estimated
+2026-12-11,ETHA,-78115996.39892578,estimated
 2026-09-12,ETHE,,estimated
 2026-11-25,ETHE,-110982331.06613159,estimated
 2026-12-03,ETHE,-13633937.664031982,estimated
+2026-12-11,ETHE,44576999.27330017,estimated
 2026-09-12,EWG,,estimated
 2026-09-14,EWG,0.0,estimated
 2026-09-15,EWG,0.0,estimated
@@ -2216,6 +2243,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWG,0.0,estimated
 2026-12-09,EWG,0.0,estimated
 2026-12-10,EWG,0.0,estimated
+2026-12-11,EWG,0.0,estimated
 2026-09-12,EWH,,estimated
 2026-09-14,EWH,-20268000.411987305,estimated
 2026-09-15,EWH,0.0,estimated
@@ -2281,6 +2309,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWH,0.0,estimated
 2026-12-09,EWH,0.0,estimated
 2026-12-10,EWH,0.0,estimated
+2026-12-11,EWH,0.0,estimated
 2026-09-12,EWI,,estimated
 2026-09-14,EWI,0.0,estimated
 2026-09-15,EWI,0.0,estimated
@@ -2346,6 +2375,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWI,0.0,estimated
 2026-12-09,EWI,0.0,estimated
 2026-12-10,EWI,0.0,estimated
+2026-12-11,EWI,0.0,estimated
 2026-01-02,EWJ,322690000.0,
 2026-01-05,EWJ,,
 2026-01-06,EWJ,1206810000.0,
@@ -2507,6 +2537,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWJ,0.0,estimated
 2026-12-09,EWJ,0.0,estimated
 2026-12-10,EWJ,0.0,estimated
+2026-12-11,EWJ,-235197001.64794922,estimated
 2026-09-12,EWL,,estimated
 2026-09-14,EWL,0.0,estimated
 2026-09-15,EWL,0.0,estimated
@@ -2572,6 +2603,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWL,23857499.599456787,estimated
 2026-12-09,EWL,0.0,estimated
 2026-12-10,EWL,0.0,estimated
+2026-12-11,EWL,15340000.15258789,estimated
 2026-09-12,EWM,,estimated
 2026-09-14,EWM,0.0,estimated
 2026-09-15,EWM,0.0,estimated
@@ -2637,6 +2669,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWM,0.0,estimated
 2026-12-09,EWM,0.0,estimated
 2026-12-10,EWM,0.0,estimated
+2026-12-11,EWM,0.0,estimated
 2026-09-12,EWP,,estimated
 2026-09-14,EWP,0.0,estimated
 2026-09-15,EWP,0.0,estimated
@@ -2702,6 +2735,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWP,0.0,estimated
 2026-12-09,EWP,0.0,estimated
 2026-12-10,EWP,0.0,estimated
+2026-12-11,EWP,0.0,estimated
 2026-09-12,EWQ,,estimated
 2026-09-14,EWQ,0.0,estimated
 2026-09-15,EWQ,0.0,estimated
@@ -2767,6 +2801,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWQ,0.0,estimated
 2026-12-09,EWQ,0.0,estimated
 2026-12-10,EWQ,0.0,estimated
+2026-12-11,EWQ,0.0,estimated
 2026-09-12,EWS,,estimated
 2026-09-14,EWS,6723999.786376953,estimated
 2026-09-15,EWS,0.0,estimated
@@ -2832,6 +2867,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWS,0.0,estimated
 2026-12-09,EWS,0.0,estimated
 2026-12-10,EWS,0.0,estimated
+2026-12-11,EWS,0.0,estimated
 2026-09-12,EWT,,estimated
 2026-09-14,EWT,22182000.732421875,estimated
 2026-09-15,EWT,0.0,estimated
@@ -2897,6 +2933,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWT,0.0,estimated
 2026-12-09,EWT,0.0,estimated
 2026-12-10,EWT,-61509001.92260742,estimated
+2026-12-11,EWT,0.0,estimated
 2026-09-12,EWU,,estimated
 2026-09-14,EWU,0.0,estimated
 2026-09-15,EWU,0.0,estimated
@@ -2962,6 +2999,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWU,0.0,estimated
 2026-12-09,EWU,0.0,estimated
 2026-12-10,EWU,0.0,estimated
+2026-12-11,EWU,0.0,estimated
 2026-09-12,EWW,,estimated
 2026-09-14,EWW,-15075999.450683594,estimated
 2026-09-15,EWW,0.0,estimated
@@ -3027,6 +3065,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWW,0.0,estimated
 2026-12-09,EWW,0.0,estimated
 2026-12-10,EWW,0.0,estimated
+2026-12-11,EWW,0.0,estimated
 2026-09-12,EWY,,estimated
 2026-09-14,EWY,-339696002.1972656,estimated
 2026-09-15,EWY,-105732000.73242188,estimated
@@ -3092,6 +3131,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWY,0.0,estimated
 2026-12-09,EWY,0.0,estimated
 2026-12-10,EWY,0.0,estimated
+2026-12-11,EWY,0.0,estimated
 2026-01-02,EWZ,,
 2026-01-05,EWZ,,
 2026-01-06,EWZ,,
@@ -3253,6 +3293,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EWZ,-7670000.076293945,estimated
 2026-12-09,EWZ,-46020000.45776367,estimated
 2026-12-10,EWZ,0.0,estimated
+2026-12-11,EWZ,-45239999.771118164,estimated
 2026-09-12,EZU,,estimated
 2026-09-14,EZU,-13922000.122070312,estimated
 2026-09-15,EZU,0.0,estimated
@@ -3318,9 +3359,11 @@ date,ticker,flow_usd,flow_type
 2026-12-08,EZU,0.0,estimated
 2026-12-09,EZU,0.0,estimated
 2026-12-10,EZU,0.0,estimated
+2026-12-11,EZU,0.0,estimated
 2026-09-12,FBTC,,estimated
 2026-11-25,FBTC,-380882621.6697693,estimated
 2026-12-03,FBTC,-52053750.51498413,estimated
+2026-12-11,FBTC,157322254.08554077,estimated
 2026-09-12,FCG,,estimated
 2026-09-14,FCG,9548999.977111816,estimated
 2026-09-15,FCG,0.0,estimated
@@ -3378,9 +3421,11 @@ date,ticker,flow_usd,flow_type
 2026-12-07,FCG,-9852499.866485596,estimated
 2026-12-08,FCG,0.0,estimated
 2026-12-10,FCG,0.0,estimated
+2026-12-11,FCG,-5504000.091552734,estimated
 2026-09-12,FETH,,estimated
 2026-11-25,FETH,67279998.77929688,estimated
 2026-12-03,FETH,3922499.895095825,estimated
+2026-12-11,FETH,-73000001.90734863,estimated
 2026-09-12,FEZ,,estimated
 2026-09-14,FEZ,0.0,estimated
 2026-09-15,FEZ,0.0,estimated
@@ -3446,6 +3491,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,FEZ,0.0,estimated
 2026-12-09,FEZ,0.0,estimated
 2026-12-10,FEZ,0.0,estimated
+2026-12-11,FEZ,0.0,estimated
 2026-01-02,FXI,,
 2026-01-05,FXI,,
 2026-01-06,FXI,,
@@ -3607,9 +3653,11 @@ date,ticker,flow_usd,flow_type
 2026-12-08,FXI,0.0,estimated
 2026-12-09,FXI,0.0,estimated
 2026-12-10,FXI,0.0,estimated
+2026-12-11,FXI,0.0,estimated
 2026-09-12,GBTC,,estimated
 2026-11-25,GBTC,-424468494.4152832,estimated
 2026-12-03,GBTC,4100000.0,estimated
+2026-12-11,GBTC,-75451501.57928467,estimated
 2026-01-02,GDX,,
 2026-01-05,GDX,,
 2026-01-06,GDX,17680000.0,
@@ -4113,6 +4161,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,GLD,0.0,estimated
 2026-12-09,GLD,-172304992.67578125,estimated
 2026-12-10,GLD,0.0,estimated
+2026-12-11,GLD,169070007.32421875,estimated
 2026-01-02,GLDM,,
 2026-01-05,GLDM,25850000.0,
 2026-01-06,GLDM,114670000.0,
@@ -4254,6 +4303,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,GLDM,52087002.56347656,estimated
 2026-12-09,GLDM,0.0,estimated
 2026-12-10,GLDM,0.0,estimated
+2026-12-11,GLDM,0.0,estimated
 2026-01-02,GSG,,
 2026-01-05,GSG,-201840000.0,
 2026-01-06,GSG,-568220000.0,
@@ -4415,9 +4465,11 @@ date,ticker,flow_usd,flow_type
 2026-12-08,GSG,0.0,estimated
 2026-12-09,GSG,-4840500.068664551,estimated
 2026-12-10,GSG,19416000.366210938,estimated
+2026-12-11,GSG,9620999.908447266,estimated
 2026-09-12,GSOL,,estimated
 2026-11-25,GSOL,-17103999.32861328,estimated
 2026-12-03,GSOL,-800000.0,estimated
+2026-12-11,GSOL,-355999.98474121094,estimated
 2026-09-12,HACK,,estimated
 2026-09-14,HACK,0.0,estimated
 2026-09-15,HACK,0.0,estimated
@@ -4483,6 +4535,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,HACK,0.0,estimated
 2026-12-09,HACK,50711499.78637695,estimated
 2026-12-10,HACK,0.0,estimated
+2026-12-11,HACK,33982498.16894531,estimated
 2026-09-12,HEWJ,,estimated
 2026-09-14,HEWJ,0.0,estimated
 2026-09-15,HEWJ,0.0,estimated
@@ -4548,6 +4601,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,HEWJ,0.0,estimated
 2026-12-09,HEWJ,2918499.9465942383,estimated
 2026-12-10,HEWJ,0.0,estimated
+2026-12-11,HEWJ,2851000.0228881836,estimated
 2026-01-02,HYG,48330000.0,
 2026-01-05,HYG,-217550000.0,
 2026-01-06,HYG,-217920000.0,
@@ -4709,10 +4763,12 @@ date,ticker,flow_usd,flow_type
 2026-12-08,HYG,259113996.88720703,estimated
 2026-12-09,HYG,-60967999.267578125,estimated
 2026-12-10,HYG,-91607995.60546875,estimated
+2026-12-11,HYG,265824989.31884766,estimated
 2026-09-12,IAGG,,estimated
 2026-10-14,IAGG,794337772.1786499,estimated
 2026-11-25,IAGG,267178992.65289307,estimated
 2026-12-03,IAGG,239814715.57617188,estimated
+2026-12-11,IAGG,15089999.771118164,estimated
 2026-01-02,IAU,,
 2026-01-05,IAU,-113580000.0,
 2026-01-06,IAU,8119999.999999999,
@@ -4958,6 +5014,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IAU,-21207000.732421875,estimated
 2026-12-09,IAU,0.0,estimated
 2026-12-10,IAU,94002996.82617188,estimated
+2026-12-11,IAU,0.0,estimated
 2026-01-02,IBB,-75960000.0,
 2026-01-05,IBB,92970000.0,
 2026-01-06,IBB,-8369999.999999999,
@@ -5215,6 +5272,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IBIT,-519816007.3852539,estimated
 2026-12-09,IBIT,-119214001.69372559,estimated
 2026-12-10,IBIT,142984804.22973633,estimated
+2026-12-11,IBIT,57790798.18725586,estimated
 2026-01-02,ICLN,-15050000.0,
 2026-01-05,ICLN,-47090000.0,
 2026-01-06,ICLN,111390000.0,
@@ -5472,6 +5530,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IEF,-63609001.92260742,estimated
 2026-12-09,IEF,-354393010.7116699,estimated
 2026-12-10,IEF,0.0,estimated
+2026-12-11,IEF,45759998.3215332,estimated
 2026-09-12,IEI,,estimated
 2026-09-14,IEI,-22910000.61035156,estimated
 2026-09-15,IEI,0.0,estimated
@@ -5506,6 +5565,7 @@ date,ticker,flow_usd,flow_type
 2026-12-02,IEI,79862997.43652344,estimated
 2026-12-03,IEI,239662500.0,estimated
 2026-12-10,IEI,-561735997.0092773,estimated
+2026-12-11,IEI,0.0,estimated
 2026-01-02,IEMG,,
 2026-01-05,IEMG,,
 2026-01-06,IEMG,149210000.0,
@@ -5667,6 +5727,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IEMG,0.0,estimated
 2026-12-09,IEMG,0.0,estimated
 2026-12-10,IEMG,0.0,estimated
+2026-12-11,IEMG,0.0,estimated
 2026-09-12,IGIB,,estimated
 2026-09-14,IGIB,10245999.908447266,estimated
 2026-09-15,IGIB,0.0,estimated
@@ -5678,10 +5739,12 @@ date,ticker,flow_usd,flow_type
 2026-10-20,IGIB,387357737.159729,estimated
 2026-11-25,IGIB,389347996.5209961,estimated
 2026-12-03,IGIB,121512002.56347656,estimated
+2026-12-11,IGIB,287754501.72424316,estimated
 2026-09-12,IGOV,,estimated
 2026-10-14,IGOV,-173888002.01416016,estimated
 2026-11-25,IGOV,-300489994.2398071,estimated
 2026-12-03,IGOV,-25551500.89263916,estimated
+2026-12-11,IGOV,0.0,estimated
 2026-09-12,IGSB,,estimated
 2026-09-14,IGSB,38647499.084472656,estimated
 2026-09-15,IGSB,0.0,estimated
@@ -5696,6 +5759,7 @@ date,ticker,flow_usd,flow_type
 2026-10-30,IGSB,193350005.1498413,estimated
 2026-11-25,IGSB,126297498.13079834,estimated
 2026-12-03,IGSB,-104919000.62561035,estimated
+2026-12-11,IGSB,17954999.73297119,estimated
 2026-09-12,IJH,,estimated
 2026-09-14,IJH,26054000.854492188,estimated
 2026-09-15,IJH,0.0,estimated
@@ -5761,6 +5825,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IJH,0.0,estimated
 2026-12-09,IJH,170609996.41418457,estimated
 2026-12-10,IJH,0.0,estimated
+2026-12-11,IJH,180284992.21801758,estimated
 2026-09-12,ILF,,estimated
 2026-09-14,ILF,0.0,estimated
 2026-09-15,ILF,35549999.23706055,estimated
@@ -5826,6 +5891,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,ILF,-45285000.801086426,estimated
 2026-12-09,ILF,0.0,estimated
 2026-12-10,ILF,0.0,estimated
+2026-12-11,ILF,0.0,estimated
 2026-01-02,INDA,,
 2026-01-05,INDA,,
 2026-01-06,INDA,,
@@ -5987,6 +6053,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,INDA,-21291999.81689453,estimated
 2026-12-09,INDA,0.0,estimated
 2026-12-10,INDA,0.0,estimated
+2026-12-11,INDA,0.0,estimated
 2026-09-12,INDY,,estimated
 2026-09-14,INDY,-14878499.41253662,estimated
 2026-09-15,INDY,0.0,estimated
@@ -6052,6 +6119,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,INDY,-19088000.48828125,estimated
 2026-12-09,INDY,0.0,estimated
 2026-12-10,INDY,0.0,estimated
+2026-12-11,INDY,0.0,estimated
 2026-09-12,ITA,,estimated
 2026-09-14,ITA,-43801998.90136719,estimated
 2026-09-15,ITA,0.0,estimated
@@ -6117,6 +6185,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,ITA,-50750000.0,estimated
 2026-12-09,ITA,3625000.0,estimated
 2026-12-10,ITA,0.0,estimated
+2026-12-11,ITA,-7241999.816894531,estimated
 2026-09-12,ITOT,,estimated
 2026-09-14,ITOT,175465500.64086914,estimated
 2026-09-15,ITOT,-33273999.0234375,estimated
@@ -6182,6 +6251,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,ITOT,0.0,estimated
 2026-12-09,ITOT,55482001.49536133,estimated
 2026-12-10,ITOT,0.0,estimated
+2026-12-11,ITOT,-15400000.0,estimated
 2026-09-12,IVE,,estimated
 2026-09-14,IVE,23532000.732421875,estimated
 2026-09-15,IVE,0.0,estimated
@@ -6247,6 +6317,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IVE,0.0,estimated
 2026-12-09,IVE,-261744996.6430664,estimated
 2026-12-10,IVE,-11891999.816894531,estimated
+2026-12-11,IVE,34751998.90136719,estimated
 2026-01-02,IVV,616330000.0,
 2026-01-05,IVV,-2813700000.0,
 2026-01-06,IVV,-448910000.0,
@@ -6408,6 +6479,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IVV,-1455119995.1171875,estimated
 2026-12-09,IVV,2764727990.7226562,estimated
 2026-12-10,IVV,-5385572216.796875,estimated
+2026-12-11,IVV,-3674580126.953125,estimated
 2026-09-12,IVW,,estimated
 2026-09-14,IVW,13930999.755859377,estimated
 2026-09-15,IVW,0.0,estimated
@@ -6473,6 +6545,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IVW,0.0,estimated
 2026-12-09,IVW,18702000.045776367,estimated
 2026-12-10,IVW,0.0,estimated
+2026-12-11,IVW,54377998.35205078,estimated
 2026-09-12,IWB,,estimated
 2026-09-14,IWB,-20895500.18310547,estimated
 2026-09-15,IWB,0.0,estimated
@@ -6538,6 +6611,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IWB,0.0,estimated
 2026-12-09,IWB,79479998.77929688,estimated
 2026-12-10,IWB,0.0,estimated
+2026-12-11,IWB,231606005.859375,estimated
 2026-09-12,IWD,,estimated
 2026-09-14,IWD,-102232000.73242188,estimated
 2026-09-15,IWD,0.0,estimated
@@ -6603,6 +6677,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IWD,0.0,estimated
 2026-12-09,IWD,51447998.046875,estimated
 2026-12-10,IWD,0.0,estimated
+2026-12-11,IWD,224847001.64794922,estimated
 2026-09-12,IWF,,estimated
 2026-09-14,IWF,-12226999.66430664,estimated
 2026-09-15,IWF,-18189000.32043457,estimated
@@ -6668,6 +6743,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IWF,162975002.28881836,estimated
 2026-12-09,IWF,0.0,estimated
 2026-12-10,IWF,-65477998.35205078,estimated
+2026-12-11,IWF,0.0,estimated
 2026-01-02,IWM,-110800000.0,
 2026-01-05,IWM,-1194440000.0,
 2026-01-06,IWM,-1440860000.0,
@@ -6829,6 +6905,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IWM,-486881982.421875,estimated
 2026-12-09,IWM,256965490.72265625,estimated
 2026-12-10,IWM,395038003.54003906,estimated
+2026-12-11,IWM,1003694018.5546875,estimated
 2026-09-12,IWN,,estimated
 2026-09-14,IWN,10984500.122070312,estimated
 2026-09-15,IWN,0.0,estimated
@@ -6894,6 +6971,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IWN,-20419000.244140625,estimated
 2026-12-09,IWN,0.0,estimated
 2026-12-10,IWN,30812999.725341797,estimated
+2026-12-11,IWN,69887997.43652344,estimated
 2026-09-12,IWO,,estimated
 2026-09-14,IWO,0.0,estimated
 2026-09-15,IWO,0.0,estimated
@@ -6959,6 +7037,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IWO,0.0,estimated
 2026-12-09,IWO,0.0,estimated
 2026-12-10,IWO,-122314500.4272461,estimated
+2026-12-11,IWO,-67553997.80273438,estimated
 2026-09-12,IXUS,,estimated
 2026-09-14,IXUS,-87498001.09863281,estimated
 2026-09-15,IXUS,0.0,estimated
@@ -7024,6 +7103,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,IXUS,0.0,estimated
 2026-12-09,IXUS,0.0,estimated
 2026-12-10,IXUS,0.0,estimated
+2026-12-11,IXUS,0.0,estimated
 2026-01-02,JAAA,20210000.0,
 2026-01-05,JAAA,111190000.0,
 2026-01-06,JAAA,101100000.0,
@@ -7212,6 +7292,7 @@ date,ticker,flow_usd,flow_type
 2026-10-20,JNK,36904000.85449219,estimated
 2026-11-25,JNK,550560012.8173828,estimated
 2026-12-03,JNK,-182979995.72753906,estimated
+2026-12-11,JNK,-236391995.2392578,estimated
 2026-09-12,KBA,,estimated
 2026-09-14,KBA,23925.95864868164,estimated
 2026-09-15,KBA,0.0,estimated
@@ -7277,6 +7358,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,KBA,0.0,estimated
 2026-12-09,KBA,7445.920082092285,estimated
 2026-12-10,KBA,0.0,estimated
+2026-12-11,KBA,-17151.19042778015,estimated
 2026-09-12,KSA,,estimated
 2026-09-14,KSA,0.0,estimated
 2026-09-15,KSA,0.0,estimated
@@ -7342,6 +7424,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,KSA,0.0,estimated
 2026-12-09,KSA,0.0,estimated
 2026-12-10,KSA,0.0,estimated
+2026-12-11,KSA,0.0,estimated
 2026-09-12,KWEB,,estimated
 2026-09-14,KWEB,-11220527.57399559,estimated
 2026-09-15,KWEB,0.0,estimated
@@ -7407,6 +7490,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,KWEB,337384.32235717773,estimated
 2026-12-09,KWEB,0.0,estimated
 2026-12-10,KWEB,-5677127.520599365,estimated
+2026-12-11,KWEB,-193168.8027191162,estimated
 2026-01-02,LQD,55150000.0,
 2026-01-05,LQD,-275290000.0,
 2026-01-06,LQD,-463700000.0,
@@ -7568,6 +7652,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,LQD,154845005.0354004,estimated
 2026-12-09,LQD,113553003.69262695,estimated
 2026-12-10,LQD,-176222006.22558594,estimated
+2026-12-11,LQD,-51875000.0,estimated
 2026-09-12,MCHI,,estimated
 2026-09-14,MCHI,0.0,estimated
 2026-09-15,MCHI,0.0,estimated
@@ -7633,10 +7718,12 @@ date,ticker,flow_usd,flow_type
 2026-12-08,MCHI,0.0,estimated
 2026-12-09,MCHI,0.0,estimated
 2026-12-10,MCHI,0.0,estimated
+2026-12-11,MCHI,0.0,estimated
 2026-09-12,MUB,,estimated
 2026-10-14,MUB,5971434017.944336,estimated
 2026-11-25,MUB,2719489492.034912,estimated
 2026-12-03,MUB,-599140017.7001953,estimated
+2026-12-11,MUB,-410640014.6484375,estimated
 2026-09-12,OIH,,estimated
 2026-09-14,OIH,-42067001.34277344,estimated
 2026-09-15,OIH,0.0,estimated
@@ -7696,6 +7783,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,OIH,0.0,estimated
 2026-12-08,OIH,0.0,estimated
 2026-12-10,OIH,0.0,estimated
+2026-12-11,OIH,0.0,estimated
 2026-09-12,PAVE,,estimated
 2026-09-14,PAVE,47668493.13397217,estimated
 2026-09-15,PAVE,0.0,estimated
@@ -7761,6 +7849,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,PAVE,0.0,estimated
 2026-12-09,PAVE,-2169495.2762947083,estimated
 2026-12-10,PAVE,0.0,estimated
+2026-12-11,PAVE,0.0,estimated
 2026-09-12,PDBC,,estimated
 2026-09-14,PDBC,-2968500.1373291016,estimated
 2026-09-15,PDBC,0.0,estimated
@@ -7813,6 +7902,7 @@ date,ticker,flow_usd,flow_type
 2026-12-03,PDBC,-3349999.9046325684,estimated
 2026-12-08,PDBC,-337515500.97465515,estimated
 2026-12-10,PDBC,88511502.79045105,estimated
+2026-12-11,PDBC,88593750.0,estimated
 2026-09-12,PPA,,estimated
 2026-09-14,PPA,-1618099.9755859375,estimated
 2026-09-15,PPA,0.0,estimated
@@ -7878,6 +7968,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,PPA,0.0,estimated
 2026-12-09,PPA,0.0,estimated
 2026-12-10,PPA,-1642899.9328613281,estimated
+2026-12-11,PPA,-4833300.018310547,estimated
 2026-01-02,QQQ,522050000.0,
 2026-01-05,QQQ,-3157890000.0,
 2026-01-06,QQQ,-587020000.0,
@@ -8124,6 +8215,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,QQQ,0.0,estimated
 2026-12-09,QQQ,-2501460424.8046875,estimated
 2026-12-10,QQQ,3758717514.038086,estimated
+2026-12-11,QQQ,1992689923.0957031,estimated
 2026-09-12,QQQM,,estimated
 2026-09-14,QQQM,-38270701.90429688,estimated
 2026-09-15,QQQM,0.0,estimated
@@ -8189,6 +8281,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,QQQM,219374598.99902344,estimated
 2026-12-09,QQQM,0.0,estimated
 2026-12-10,QQQM,371454618.53027344,estimated
+2026-12-11,QQQM,-59917302.24609375,estimated
 2026-09-12,ROBO,,estimated
 2026-09-14,ROBO,-25552.530197143555,estimated
 2026-09-15,ROBO,0.0,estimated
@@ -8254,11 +8347,13 @@ date,ticker,flow_usd,flow_type
 2026-12-08,ROBO,144031.4967727661,estimated
 2026-12-09,ROBO,0.0,estimated
 2026-12-10,ROBO,0.0,estimated
+2026-12-11,ROBO,-166288.72230529785,estimated
 2026-09-12,SCHP,,estimated
 2026-10-14,SCHP,383372894.2871094,estimated
 2026-10-20,SCHP,-20303999.32861328,estimated
 2026-11-25,SCHP,2174723571.586609,estimated
 2026-12-03,SCHP,107994499.0158081,estimated
+2026-12-11,SCHP,35433999.252319336,estimated
 2026-09-12,SGOV,,estimated
 2026-09-14,SGOV,1186135960.3881836,estimated
 2026-09-15,SGOV,0.0,estimated
@@ -8309,6 +8404,7 @@ date,ticker,flow_usd,flow_type
 2026-12-03,SGOV,-1340740504.0740967,estimated
 2026-12-08,SGOV,2175175526.4282227,estimated
 2026-12-10,SGOV,1482227468.4906006,estimated
+2026-12-11,SGOV,356775000.0,estimated
 2026-01-02,SHY,319660000.0,
 2026-01-05,SHY,409110000.0,
 2026-01-06,SHY,30000000.0,
@@ -8470,6 +8566,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,SHY,-40619998.931884766,estimated
 2026-12-09,SHY,-154355995.9411621,estimated
 2026-12-10,SHY,-40639999.38964844,estimated
+2026-12-11,SHY,-32527999.877929688,estimated
 2026-09-12,SIVR,,estimated
 2026-09-14,SIVR,0.0,estimated
 2026-09-15,SIVR,0.0,estimated
@@ -8530,6 +8627,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,SIVR,-15351000.213623047,estimated
 2026-12-08,SIVR,0.0,estimated
 2026-12-10,SIVR,0.0,estimated
+2026-12-11,SIVR,0.0,estimated
 2026-09-12,SKYY,,estimated
 2026-09-14,SKYY,-7923500.061035156,estimated
 2026-09-15,SKYY,0.0,estimated
@@ -8595,6 +8693,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,SKYY,0.0,estimated
 2026-12-09,SKYY,0.0,estimated
 2026-12-10,SKYY,0.0,estimated
+2026-12-11,SKYY,0.0,estimated
 2026-01-02,SLV,,
 2026-01-05,SLV,,
 2026-01-06,SLV,-11740000.0,
@@ -8755,6 +8854,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,SLV,-83440002.44140625,estimated
 2026-12-08,SLV,18324000.549316406,estimated
 2026-12-10,SLV,-106274995.80383301,estimated
+2026-12-11,SLV,-64795500.75531006,estimated
 2026-09-12,SMH,,estimated
 2026-09-14,SMH,-483250524.90234375,estimated
 2026-09-15,SMH,-297825000.0,estimated
@@ -8820,6 +8920,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,SMH,-232600502.01416016,estimated
 2026-12-09,SMH,0.0,estimated
 2026-12-10,SMH,0.0,estimated
+2026-12-11,SMH,702932983.3984375,estimated
 2026-01-02,SOXX,,
 2026-01-05,SOXX,,
 2026-01-06,SOXX,,
@@ -8981,6 +9082,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,SOXX,1041052475.7385254,estimated
 2026-12-09,SOXX,883912479.4006348,estimated
 2026-12-10,SOXX,-40665000.915527344,estimated
+2026-12-11,SOXX,-141614006.04248047,estimated
 2026-01-02,SPY,-238630000.0,
 2026-01-05,SPY,-1400670000.0,
 2026-01-06,SPY,-3300460000.0,
@@ -9122,6 +9224,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,SPY,2752567944.3359375,estimated
 2026-12-09,SPY,-3766672648.1881104,estimated
 2026-12-10,SPY,0.0,estimated
+2026-12-11,SPY,-1618049296.5,estimated
 2026-01-02,SRLN,,
 2026-01-05,SRLN,,
 2026-01-06,SRLN,,
@@ -9263,6 +9366,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,THD,0.0,estimated
 2026-12-09,THD,0.0,estimated
 2026-12-10,THD,0.0,estimated
+2026-12-11,THD,0.0,estimated
 2026-01-02,TIP,-115530000.0,
 2026-01-05,TIP,115440000.0,
 2026-01-06,TIP,-269590000.0,
@@ -9424,6 +9528,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,TIP,-41735998.53515625,estimated
 2026-12-09,TIP,-31301998.901367188,estimated
 2026-12-10,TIP,0.0,estimated
+2026-12-11,TIP,-62969998.16894531,estimated
 2026-09-12,TLH,,estimated
 2026-09-14,TLH,0.0,estimated
 2026-09-15,TLH,0.0,estimated
@@ -9455,6 +9560,7 @@ date,ticker,flow_usd,flow_type
 2026-11-26,TLH,0.0,estimated
 2026-12-03,TLH,-9423999.786376953,estimated
 2026-12-10,TLH,-38123999.0234375,estimated
+2026-12-11,TLH,0.0,estimated
 2026-01-02,TLT,38450000.0,
 2026-01-05,TLT,-9610000.0,
 2026-01-06,TLT,154120000.0,
@@ -9616,6 +9722,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,TLT,-128607995.60546875,estimated
 2026-12-09,TLT,-208987992.85888672,estimated
 2026-12-10,TLT,178353999.32861328,estimated
+2026-12-11,TLT,-57085002.13623047,estimated
 2026-09-12,UAE,,estimated
 2026-09-14,UAE,0.0,estimated
 2026-09-15,UAE,0.0,estimated
@@ -9680,6 +9787,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,UAE,1147000.0267028809,estimated
 2026-12-09,UAE,0.0,estimated
 2026-12-10,UAE,0.0,estimated
+2026-12-11,UAE,0.0,estimated
 2026-09-12,UNG,,estimated
 2026-09-14,UNG,9153000.06866455,estimated
 2026-09-15,UNG,11362999.91607666,estimated
@@ -9737,6 +9845,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,UNG,-4000000.0,estimated
 2026-12-08,UNG,12120000.457763672,estimated
 2026-12-10,UNG,0.0,estimated
+2026-12-11,UNG,-7917000.293731689,estimated
 2026-09-12,URA,,estimated
 2026-09-14,URA,18634365.407440186,estimated
 2026-09-15,URA,0.0,estimated
@@ -9802,6 +9911,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,URA,0.0,estimated
 2026-12-09,URA,-12044819.858833313,estimated
 2026-12-10,URA,128519.17869567871,estimated
+2026-12-11,URA,279803.15325164795,estimated
 2026-09-12,URNM,,estimated
 2026-09-14,URNM,5761800.117492676,estimated
 2026-09-15,URNM,0.0,estimated
@@ -9867,6 +9977,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,URNM,0.0,estimated
 2026-12-09,URNM,0.0,estimated
 2026-12-10,URNM,,estimated
+2026-12-11,URNM,0.0,estimated
 2026-09-12,URTH,,estimated
 2026-09-14,URTH,0.0,estimated
 2026-09-15,URTH,0.0,estimated
@@ -9932,12 +10043,14 @@ date,ticker,flow_usd,flow_type
 2026-12-08,URTH,-1323786012.2680664,estimated
 2026-12-09,URTH,0.0,estimated
 2026-12-10,URTH,0.0,estimated
+2026-12-11,URTH,0.0,estimated
 2026-09-12,USHY,,estimated
 2026-10-12,USHY,-2511495053.6727905,estimated
 2026-10-14,USHY,-92286997.2229004,estimated
 2026-10-20,USHY,406589480.7815552,estimated
 2026-11-25,USHY,1915567574.5010376,estimated
 2026-12-03,USHY,265495756.91223145,estimated
+2026-12-11,USHY,-99864002.60925293,estimated
 2026-09-12,USO,,estimated
 2026-09-14,USO,-154899993.89648438,estimated
 2026-09-15,USO,0.0,estimated
@@ -9998,6 +10111,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,USO,-83148001.09863281,estimated
 2026-12-08,USO,-27433999.633789062,estimated
 2026-12-10,USO,0.0,estimated
+2026-12-11,USO,27266000.366210938,estimated
 2026-09-12,VCIT,,estimated
 2026-09-14,VCIT,-318399993.8964844,estimated
 2026-10-08,VCIT,-758053683.7277222,estimated
@@ -10007,6 +10121,7 @@ date,ticker,flow_usd,flow_type
 2026-10-20,VCIT,275275005.3405762,estimated
 2026-11-25,VCIT,1442843345.3291473,estimated
 2026-12-03,VCIT,-94476004.02832031,estimated
+2026-12-11,VCIT,-79220001.22070312,estimated
 2026-09-12,VCSH,,estimated
 2026-09-14,VCSH,32020.640502929688,estimated
 2026-09-15,VCSH,0.0,estimated
@@ -10018,6 +10133,7 @@ date,ticker,flow_usd,flow_type
 2026-10-20,VCSH,-108245986.2181549,estimated
 2026-11-25,VCSH,1021765080.2756195,estimated
 2026-12-03,VCSH,93077484.90703583,estimated
+2026-12-11,VCSH,-169806737.57078552,estimated
 2026-01-02,VEA,299850000.0,
 2026-01-05,VEA,299270000.0,
 2026-01-06,VEA,343370000.0,
@@ -10264,6 +10380,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VEU,183877.20428466797,estimated
 2026-12-09,VEU,0.0,estimated
 2026-12-10,VEU,259765.2310409546,estimated
+2026-12-11,VEU,298803.96954345703,estimated
 2026-09-12,VGIT,,estimated
 2026-09-14,VGIT,44438500.118255615,estimated
 2026-09-15,VGIT,0.0,estimated
@@ -10295,6 +10412,7 @@ date,ticker,flow_usd,flow_type
 2026-11-26,VGIT,95419503.02124023,estimated
 2026-12-03,VGIT,246141377.71938324,estimated
 2026-12-10,VGIT,307409990.850647,estimated
+2026-12-11,VGIT,133740536.27669525,estimated
 2026-09-12,VGK,,estimated
 2026-09-14,VGK,428405.164024353,estimated
 2026-09-15,VGK,0.0,estimated
@@ -10360,6 +10478,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VGK,0.0,estimated
 2026-12-09,VGK,835421.5276794434,estimated
 2026-12-10,VGK,0.0,estimated
+2026-12-11,VGK,760391.763458252,estimated
 2026-09-12,VGLT,,estimated
 2026-09-14,VGLT,60982501.79290772,estimated
 2026-09-15,VGLT,0.0,estimated
@@ -10383,6 +10502,7 @@ date,ticker,flow_usd,flow_type
 2026-11-25,VGLT,-21034524.117393494,estimated
 2026-12-03,VGLT,55276498.03161621,estimated
 2026-12-10,VGLT,-1283032.4811935425,estimated
+2026-12-11,VGLT,5402863.369049072,estimated
 2026-09-12,VNM,,estimated
 2026-09-14,VNM,0.0,estimated
 2026-09-15,VNM,0.0,estimated
@@ -10448,6 +10568,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VNM,0.0,estimated
 2026-12-09,VNM,0.0,estimated
 2026-12-10,VNM,-2427000.045776367,estimated
+2026-12-11,VNM,0.0,estimated
 2026-01-02,VOO,5859690000.0,
 2026-01-05,VOO,-734570000.0,
 2026-01-06,VOO,3076220000.0,
@@ -10694,9 +10815,11 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VOO,2889124826.345581,estimated
 2026-12-09,VOO,0.0,estimated
 2026-12-10,VOO,4301773215.812073,estimated
+2026-12-11,VOO,8872396119.663574,estimated
 2026-09-12,VSOL,,estimated
 2026-11-25,VSOL,-920020.0080871582,estimated
 2026-12-03,VSOL,-1723940.086364746,estimated
+2026-12-11,VSOL,0.0,estimated
 2026-09-12,VT,,estimated
 2026-09-14,VT,350428.5453491211,estimated
 2026-09-15,VT,0.0,estimated
@@ -10762,10 +10885,12 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VT,74319.29969787598,estimated
 2026-12-09,VT,0.0,estimated
 2026-12-10,VT,3142741.0,estimated
+2026-12-11,VT,735256.0,estimated
 2026-09-12,VTEB,,estimated
 2026-10-14,VTEB,6413584298.654938,estimated
 2026-11-25,VTEB,551886075.8688545,estimated
 2026-12-03,VTEB,504808896.20380783,estimated
+2026-12-11,VTEB,181356721.13444138,estimated
 2026-01-02,VTI,157210000.0,
 2026-01-05,VTI,1410000.0,
 2026-01-06,VTI,324120000.0,
@@ -11012,11 +11137,13 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VTI,412313044.8547363,estimated
 2026-12-09,VTI,0.0,estimated
 2026-12-10,VTI,178735495.51950073,estimated
+2026-12-11,VTI,355854421.78930664,estimated
 2026-09-12,VTIP,,estimated
 2026-10-14,VTIP,320114992.26475525,estimated
 2026-10-20,VTIP,149624177.322464,estimated
 2026-11-25,VTIP,367021021.0358887,estimated
 2026-12-03,VTIP,94292581.196949,estimated
+2026-12-11,VTIP,50697595.10588074,estimated
 2026-09-12,VTV,,estimated
 2026-09-14,VTV,6617641.626068115,estimated
 2026-09-15,VTV,0.0,estimated
@@ -11082,6 +11209,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VTV,0.0,estimated
 2026-12-09,VTV,232757888.4492798,estimated
 2026-12-10,VTV,0.0,estimated
+2026-12-11,VTV,-5003941.747680664,estimated
 2026-09-12,VUG,,estimated
 2026-09-14,VUG,97509432.4811554,estimated
 2026-09-15,VUG,0.0,estimated
@@ -11147,6 +11275,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VUG,0.0,estimated
 2026-12-09,VUG,89519986.18222046,estimated
 2026-12-10,VUG,0.0,estimated
+2026-12-11,VUG,251831469.63065338,estimated
 2026-01-02,VWO,207420000.0,
 2026-01-05,VWO,170220000.0,
 2026-01-06,VWO,74170000.0,
@@ -11393,10 +11522,12 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VWO,0.0,estimated
 2026-12-09,VWO,2179552.6446990967,estimated
 2026-12-10,VWO,0.0,estimated
+2026-12-11,VWO,239310.70346450806,estimated
 2026-09-12,VWOB,,estimated
 2026-10-14,VWOB,-88542392.35062027,estimated
 2026-11-25,VWOB,-94180965.93383789,estimated
 2026-12-03,VWOB,0.0,estimated
+2026-12-11,VWOB,-18807606.665420532,estimated
 2026-09-12,VXUS,,estimated
 2026-09-14,VXUS,315039941.1333771,estimated
 2026-09-15,VXUS,0.0,estimated
@@ -11462,6 +11593,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,VXUS,95865477.46231079,estimated
 2026-12-09,VXUS,0.0,estimated
 2026-12-10,VXUS,11221235.879516602,estimated
+2026-12-11,VXUS,9184259.307136536,estimated
 2026-09-12,XAR,,estimated
 2026-09-14,XAR,-9838400.268554688,estimated
 2026-09-15,XAR,0.0,estimated
@@ -11527,6 +11659,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XAR,-16022999.572753906,estimated
 2026-12-09,XAR,-13733999.633789062,estimated
 2026-12-10,XAR,0.0,estimated
+2026-12-11,XAR,-4599400.0244140625,estimated
 2026-01-02,XLB,-18160000.0,
 2026-01-05,XLB,-4040000.0,
 2026-01-06,XLB,20210000.0,
@@ -11668,6 +11801,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLB,20452000.427246094,estimated
 2026-12-09,XLB,99703502.0828247,estimated
 2026-12-10,XLB,0.0,estimated
+2026-12-11,XLB,-149250000.0,estimated
 2026-01-02,XLC,-104580000.0,
 2026-01-05,XLC,56150000.0,
 2026-01-06,XLC,19210000.0,
@@ -11809,6 +11943,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLC,-11176999.66430664,estimated
 2026-12-09,XLC,61473498.15368652,estimated
 2026-12-10,XLC,0.0,estimated
+2026-12-11,XLC,-87623999.0234375,estimated
 2026-01-02,XLE,30120000.0,
 2026-01-05,XLE,186800000.0,
 2026-01-06,XLE,735230000.0,
@@ -11950,6 +12085,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLE,-37595999.908447266,estimated
 2026-12-09,XLE,200511999.51171875,estimated
 2026-12-10,XLE,0.0,estimated
+2026-12-11,XLE,-18537000.274658203,estimated
 2026-01-02,XLF,-11180000.0,
 2026-01-05,XLF,47940000.0,
 2026-01-06,XLF,344570000.0,
@@ -12091,6 +12227,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLF,76099498.55804443,estimated
 2026-12-09,XLF,-124013997.65014648,estimated
 2026-12-10,XLF,0.0,estimated
+2026-12-11,XLF,-341687488.5559082,estimated
 2026-01-02,XLI,-15480000.0,
 2026-01-05,XLI,178820000.0,
 2026-01-06,XLI,54250000.0,
@@ -12232,6 +12369,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLI,-150093003.84521484,estimated
 2026-12-09,XLI,-158431504.0588379,estimated
 2026-12-10,XLI,0.0,estimated
+2026-12-11,XLI,40615001.6784668,estimated
 2026-01-02,XLK,-201530000.0,
 2026-01-05,XLK,339120000.0,
 2026-01-06,XLK,-216960000.0,
@@ -12373,6 +12511,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLK,7977500.152587891,estimated
 2026-12-09,XLK,175505003.3569336,estimated
 2026-12-10,XLK,0.0,estimated
+2026-12-11,XLK,-77099998.4741211,estimated
 2026-01-02,XLP,29850000.0,
 2026-01-05,XLP,-260430000.0,
 2026-01-06,XLP,78210000.0,
@@ -12514,6 +12653,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLP,-533484019.47021484,estimated
 2026-12-09,XLP,-59787002.182006836,estimated
 2026-12-10,XLP,0.0,estimated
+2026-12-11,XLP,148351506.04248047,estimated
 2026-01-02,XLRE,-29460000.0,
 2026-01-05,XLRE,83000000.0,
 2026-01-06,XLRE,23290000.0,
@@ -12655,6 +12795,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLRE,15424499.893188477,estimated
 2026-12-09,XLRE,15424499.893188477,estimated
 2026-12-10,XLRE,0.0,estimated
+2026-12-11,XLRE,2168499.9465942383,estimated
 2026-01-02,XLU,-5880000.0,
 2026-01-05,XLU,-105210000.0,
 2026-01-06,XLU,-5890000.0,
@@ -12796,6 +12937,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLU,52464001.46484375,estimated
 2026-12-09,XLU,0.0,estimated
 2026-12-10,XLU,0.0,estimated
+2026-12-11,XLU,-38592000.96130371,estimated
 2026-01-02,XLV,,
 2026-01-05,XLV,158000000.0,
 2026-01-06,XLV,615240000.0,
@@ -12937,6 +13079,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLV,-18510000.610351562,estimated
 2026-12-09,XLV,-55530001.83105469,estimated
 2026-12-10,XLV,0.0,estimated
+2026-12-11,XLV,-152693999.48120117,estimated
 2026-01-02,XLY,-58260000.0,
 2026-01-05,XLY,69930000.0,
 2026-01-06,XLY,-181760000.0,
@@ -13078,6 +13221,7 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XLY,35157000.732421875,estimated
 2026-12-09,XLY,-175785003.66210938,estimated
 2026-12-10,XLY,0.0,estimated
+2026-12-11,XLY,-148668000.79345703,estimated
 2026-09-12,XOP,,estimated
 2026-09-14,XOP,127218000.79345705,estimated
 2026-09-15,XOP,0.0,estimated
@@ -13138,6 +13282,7 @@ date,ticker,flow_usd,flow_type
 2026-12-07,XOP,0.0,estimated
 2026-12-08,XOP,-93313002.01416016,estimated
 2026-12-10,XOP,8498999.786376953,estimated
+2026-12-11,XOP,50051998.90136719,estimated
 2026-09-12,XSD,,estimated
 2026-09-14,XSD,12639250.183105469,estimated
 2026-09-15,XSD,0.0,estimated
@@ -13203,6 +13348,8 @@ date,ticker,flow_usd,flow_type
 2026-12-08,XSD,0.0,estimated
 2026-12-09,XSD,0.0,estimated
 2026-12-10,XSD,-10229000.091552734,estimated
+2026-12-11,XSD,9799749.755859375,estimated
 2026-09-12,ZCSH,,estimated
 2026-11-25,ZCSH,265161905.96466064,estimated
 2026-12-03,ZCSH,-668096.981048584,estimated
+2026-12-11,ZCSH,33717599.48730469,estimated
