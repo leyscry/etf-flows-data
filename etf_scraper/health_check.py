@@ -23,6 +23,7 @@ Environment:
     NTFY_URL   optional, e.g. https://ntfy.sh/mytopic
 """
 
+import csv
 import os
 import sys
 from datetime import timedelta
@@ -40,8 +41,11 @@ AUM_FILE = REPO_ROOT / "data" / "etf_aum.csv"
 # by more than this many calendar days (covers a long weekend + holiday).
 STALE_DAYS = 4
 
-# Minimum share of tickers that must report on the latest session.
-MIN_COVERAGE = 0.85
+# Provider availability is naturally noisy (~100-147 of ~150 tickers per
+# session), so coverage is judged against the instrument's own recent
+# median instead of an absolute threshold.
+COVERAGE_LOOKBACK = 30
+COVERAGE_FLOOR = 0.80
 
 # Recent window used for the price-presence check.
 RECENT_DAYS = 14
@@ -50,14 +54,20 @@ failures: list[str] = []
 notes: list[str] = []
 
 
-def load(path: Path, name: str) -> pd.DataFrame | None:
+def load(path: Path, name: str, date_col: str = "date") -> pd.DataFrame | None:
 
     if not path.exists():
         failures.append(f"{name} missing at {path}")
         return None
 
     try:
-        df = pd.read_csv(path, parse_dates=["date"])
+        with open(path, encoding="utf-8") as fh:
+            header = next(csv.reader(fh))
+
+        df = pd.read_csv(
+            path,
+            parse_dates=[date_col] if date_col in header else None,
+        )
 
     except Exception as exc:  # noqa: BLE001
         failures.append(f"{name} unreadable: {exc}")
@@ -67,8 +77,16 @@ def load(path: Path, name: str) -> pd.DataFrame | None:
         failures.append(f"{name} is empty")
         return None
 
-    df["date"] = pd.to_datetime(df["date"], errors="coerce")
-    df = df.dropna(subset=["date", "ticker"])
+    if date_col not in df.columns:
+        failures.append(f"{name} has no {date_col} column")
+        return None
+
+    df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
+
+    if "ticker" in df.columns:
+        df = df.dropna(subset=[date_col, "ticker"])
+    else:
+        df = df.dropna(subset=[date_col])
 
     return df
 
@@ -83,7 +101,7 @@ def check(shares: pd.DataFrame, flows: pd.DataFrame | None) -> None:
     # 1. weekend sessions
     # ------------------------------------------------------------------
 
-    weekend = shares[shares["date"].dt.weekday >= 5]
+    weekend = shares[shares["date"].dt.dayofweek >= 5]
 
     if not weekend.empty:
         failures.append(
@@ -92,30 +110,40 @@ def check(shares: pd.DataFrame, flows: pd.DataFrame | None) -> None:
         )
 
     # ------------------------------------------------------------------
-    # 2. coverage on the latest session
+    # 2. coverage on the latest session, vs. its own recent median
     # ------------------------------------------------------------------
 
     today_rows = shares[shares["date"] == latest]
 
     tickers_today = today_rows["ticker"].nunique()
-    universe = shares["ticker"].nunique()
 
-    coverage = tickers_today / universe if universe else 0.0
-
-    print(
-        f"Coverage (latest)     : {tickers_today}/{universe} "
-        f"({coverage * 100:.1f}%)"
+    per_session = (
+        shares
+        .groupby("date")["ticker"]
+        .nunique()
+        .sort_index()
     )
 
-    if coverage < MIN_COVERAGE:
+    baseline = per_session.tail(COVERAGE_LOOKBACK + 1).iloc[:-1]
+
+    median = float(baseline.median()) if not baseline.empty else 0.0
+
+    print(
+        f"Coverage (latest)     : {tickers_today} tickers "
+        f"vs {median:.0f} median (last {COVERAGE_LOOKBACK} sessions)"
+    )
+
+    if median and tickers_today < median * COVERAGE_FLOOR:
         failures.append(
-            f"coverage {coverage * 100:.1f}% below "
-            f"{MIN_COVERAGE * 100:.0f}%"
+            f"coverage {tickers_today} is below "
+            f"{COVERAGE_FLOOR * 100:.0f}% of the {median:.0f} median"
         )
 
     # ------------------------------------------------------------------
     # 3. staleness per ticker
     # ------------------------------------------------------------------
+
+    universe = shares["ticker"].nunique()
 
     last_seen = shares.groupby("ticker")["date"].max()
 
@@ -123,12 +151,14 @@ def check(shares: pd.DataFrame, flows: pd.DataFrame | None) -> None:
 
     stale = lag[lag > STALE_DAYS].sort_values(ascending=False)
 
+    dead = lag[lag > 21].sort_values(ascending=False)
+
     print(f"Stale tickers         : {len(stale)}")
 
     for ticker, days in stale.head(40).items():
         print(f"    {ticker:6s} last {last_seen[ticker].date()} ({days}d)")
 
-    if len(stale) > len(universe) * 0.10:
+    if len(stale) > universe * 0.10:
 
         failures.append(
             f"{len(stale)}/{universe} tickers stale by more than "
@@ -137,6 +167,12 @@ def check(shares: pd.DataFrame, flows: pd.DataFrame | None) -> None:
 
     else:
         notes.append(f"{len(stale)} stale ticker(s): {', '.join(stale.index)}")
+
+    if len(dead):
+        notes.append(
+            f"{len(dead)} ticker(s) dead for >21d "
+            f"(provider likely broken): {', '.join(dead.index)}"
+        )
 
     # ------------------------------------------------------------------
     # 4. price presence on recent rows
@@ -180,12 +216,12 @@ def main() -> None:
 
     flows = load(FLOWS_FILE, "etf_flows.csv")
 
-    aum = load(AUM_FILE, "etf_aum.csv")
+    aum = load(AUM_FILE, "etf_aum.csv", date_col="updated_date")
 
     if aum is not None:
         print(
             f"AUM rows              : {len(aum)} "
-            f"(updated {pd.to_datetime(aum.get('updated_date', pd.Series(dtype='object')), errors='coerce').max()})"
+            f"(updated {aum['updated_date'].max().date()})"
         )
 
     check(shares, flows)

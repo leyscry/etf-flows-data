@@ -385,7 +385,7 @@ def drop_weekend_rows(
         errors="coerce",
     )
 
-    weekend = dates.dt.weekday >= 5
+    weekend = dates.dt.dayofweek >= 5
 
     removed = int(weekend.sum())
 
