@@ -2,14 +2,23 @@ name: ETF Flows Collector
 
 on:
   schedule:
-    - cron: '0 0,12 * * 1-5'   # 00:00 ve 12:00 UTC, Pzt–Cum
+    # 00:15 UTC = 19:15 ET previous day (after close, providers publish T+1)
+    # 12:15 UTC = 07:15 ET (catches the overnight publication)
+    - cron: '15 0,12 * * 1-5'
   workflow_dispatch:
+
+concurrency:
+  group: etf-collect
+  cancel-in-progress: false
 
 jobs:
   collect:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+
+    env:
+      NTFY_URL: ${{ secrets.NTFY_URL }}
 
     steps:
       - name: Checkout
@@ -31,3 +40,8 @@ jobs:
         with:
           commit_message: "data: update ETF flows, AUM, shares [skip ci]"
           file_pattern: data/etf_shares.csv data/etf_flows.csv data/etf_aum.csv
+
+      # Runs after the commit on purpose: the data is saved either way,
+      # and a red run is the alarm that a provider went dark.
+      - name: Data health check
+        run: python etf_scraper/health_check.py

@@ -335,6 +335,73 @@ OVERLAP_DAYS = 30
 
 
 # ============================================================================
+# Session date helpers
+# ============================================================================
+
+def market_date_et() -> pd.Timestamp:
+    """
+    Most recent US cash-equity session date, computed in ET.
+
+    Weekends are rolled back. Exchange holidays are NOT known here —
+    the caller prefers the latest available price date, which is the
+    authoritative session date.
+    """
+
+    try:
+        now_et = pd.Timestamp.now(tz="UTC").tz_convert(
+            "America/New_York"
+        )
+
+    except Exception:
+        now_et = pd.Timestamp.now(tz="UTC")
+
+    d = now_et.normalize().tz_localize(None)
+
+    while d.weekday() >= 5:
+        d -= pd.Timedelta(days=1)
+
+    return d
+
+
+def drop_weekend_rows(
+    df: pd.DataFrame,
+    label: str,
+) -> pd.DataFrame:
+    """
+    Remove rows whose date is a Saturday or Sunday.
+
+    A US-listed ETF cannot change its Shares Outstanding on a weekend,
+    so any weekend row is a collection artefact (the historic bug that
+    stamped rows with the run date instead of the session date).
+
+    Exchange holidays are intentionally left alone here.
+    """
+
+    if df.empty or "date" not in df.columns:
+        return df
+
+    dates = pd.to_datetime(
+        df["date"],
+        errors="coerce",
+    )
+
+    weekend = dates.dt.weekday >= 5
+
+    removed = int(weekend.sum())
+
+    if removed:
+
+        log.warning(
+            f"Dropping {removed} weekend row(s) from {label} "
+            f"(non-existent session)"
+        )
+
+        df = df[~weekend].copy()
+
+    return df
+
+
+# ============================================================================
 # Empty DataFrame schemas
 # ============================================================================
 
@@ -474,7 +541,9 @@ def fetch_shares_today(
         tradingview,
     )
 
-    today = pd.Timestamp.today().normalize()
+    # NOTE: placeholder only — main() replaces it with the
+    # authoritative session date taken from the price data.
+    today = market_date_et()
 
     records: list[dict] = []
     missing: list[str] = []
@@ -1191,7 +1260,24 @@ def compute_aum(
             columns=AUM_COLUMNS
         )
 
-    today = pd.Timestamp.today().normalize()
+    # AUM is stamped with the session date it was measured on,
+    # never with the wall-clock run date.
+    if "date" in shares_df.columns:
+
+        session_dates = pd.to_datetime(
+            shares_df["date"],
+            errors="coerce",
+        ).dropna()
+
+        today = (
+            session_dates.max()
+            if not session_dates.empty
+            else market_date_et()
+        )
+
+    else:
+
+        today = market_date_et()
 
     merged = shares_df.merge(
         latest_prices,
@@ -1322,6 +1408,29 @@ def main() -> None:
         )
 
     # =========================================================================
+    # 2b. Resolve the authoritative session date
+    # =========================================================================
+
+    if not prices_df.empty:
+
+        session_date = pd.Timestamp(
+            prices_df["date"].max()
+        ).normalize()
+
+    else:
+
+        session_date = market_date_et()
+
+    # Shares Outstanding published before the session date can only
+    # belong to an earlier session. Never stamp with the run date.
+    today_shares["date"] = session_date
+
+    log.info(
+        f"Session date: {session_date.date()} "
+        f"({session_date.day_name()})"
+    )
+
+    # =========================================================================
     # 3. Attach price + price_date to today's Shares
     # =========================================================================
 
@@ -1329,6 +1438,37 @@ def main() -> None:
         today_shares,
         prices_df,
     )
+
+    # -------------------------------------------------------------------------
+    # A flow cannot be computed without a price. Skip those tickers instead of
+    # writing price/flow = NaN rows into the CSVs.
+    # -------------------------------------------------------------------------
+
+    numeric_price = pd.to_numeric(
+        today_shares["price"],
+        errors="coerce",
+    )
+
+    priced = numeric_price.notna() & (numeric_price > 0)
+
+    if not priced.all():
+
+        log.warning(
+            "Skipping "
+            f"{int((~priced).sum())} ticker(s) without a usable price: "
+            f"{', '.join(today_shares.loc[~priced, 'ticker'].tolist())}"
+        )
+
+        today_shares = today_shares[priced].copy()
+
+    if today_shares.empty:
+
+        log.warning(
+            "No ticker has both Shares Outstanding and a price — "
+            "nothing to save"
+        )
+
+        sys.exit(0)
 
     # Log price coverage
     price_count = (
@@ -1380,6 +1520,15 @@ def main() -> None:
     combined_state = combined_state[
         SHARES_COLUMNS
     ]
+
+    # -------------------------------------------------------------------------
+    # Purge legacy weekend rows (date == run date, not session date).
+    # -------------------------------------------------------------------------
+
+    combined_state = drop_weekend_rows(
+        combined_state,
+        "etf_shares.csv",
+    )
 
     # -------------------------------------------------------------------------
     # One row per ticker per Shares date.
@@ -1487,6 +1636,31 @@ def main() -> None:
             combined_flows["date"],
             errors="coerce",
         ).dt.normalize()
+
+        # Legacy weekend artefacts would otherwise leak into every
+        # 7D / 30D rolling window.
+        combined_flows = drop_weekend_rows(
+            combined_flows,
+            "etf_flows.csv",
+        )
+
+        flow_numeric = pd.to_numeric(
+            combined_flows["flow_usd"],
+            errors="coerce",
+        )
+
+        bad_flows = int(flow_numeric.isna().sum())
+
+        if bad_flows:
+
+            log.warning(
+                f"Dropping {bad_flows} row(s) with "
+                f"uncomputable flow_usd"
+            )
+
+            combined_flows = combined_flows[
+                flow_numeric.notna()
+            ].copy()
 
         combined_flows = (
             combined_flows
