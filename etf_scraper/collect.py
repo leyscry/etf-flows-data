@@ -42,6 +42,7 @@ scheduled daily after market close.
 
 import logging
 import sys
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -333,6 +334,11 @@ AUM_FILE = REPO_ROOT / "data" / "etf_aum.csv"
 BOOTSTRAP_DAYS = 400
 OVERLAP_DAYS = 30
 
+# A flow is only meaningful when the two observations are adjacent
+# sessions. After a provider outage the first row back would otherwise
+# book months of share changes as a single day of flow.
+MAX_FLOW_GAP_DAYS = 10
+
 
 # ============================================================================
 # Session date helpers
@@ -385,7 +391,12 @@ def drop_weekend_rows(
         errors="coerce",
     )
 
-    weekend = dates.dt.dayofweek >= 5
+    try:
+        dow = dates.dt.day_of_week
+    except AttributeError:
+        dow = dates.dt.dayofweek
+
+    weekend = dow >= 5
 
     removed = int(weekend.sum())
 
@@ -559,65 +570,42 @@ def fetch_shares_today(
         source = None
 
         # --------------------------------------------------------------------
-        # 1. SSGA
+        # 1. SSGA → 2. iShares → 3. TradingView
+        #
+        # Each provider gets a second chance: a single transient 403/timeout
+        # used to drop a ticker for the whole session.
         # --------------------------------------------------------------------
 
-        try:
+        for name, fetcher in (
+            ("SSGA", ssga.fetch_shares),
+            ("iShares", ishares.fetch_shares),
+            ("TradingView", tradingview.fetch_shares),
+        ):
 
-            shares = ssga.fetch_shares(
-                ticker
-            )
+            for attempt in range(2):
 
-            if shares is not None and shares > 0:
-                source = "SSGA"
+                try:
 
-        except Exception as exc:
+                    value = fetcher(ticker)
 
-            log.debug(
-                f"SSGA failed for {ticker}: {exc}"
-            )
+                except Exception as exc:
 
-        # --------------------------------------------------------------------
-        # 2. iShares
-        # --------------------------------------------------------------------
+                    log.debug(
+                        f"{name} failed for {ticker}: {exc}"
+                    )
 
-        if shares is None:
+                    value = None
 
-            try:
+                if value is not None and value > 0:
+                    shares = value
+                    source = name
+                    break
 
-                shares = ishares.fetch_shares(
-                    ticker
-                )
+                if attempt == 0:
+                    time.sleep(0.8)
 
-                if shares is not None and shares > 0:
-                    source = "iShares"
-
-            except Exception as exc:
-
-                log.debug(
-                    f"iShares failed for {ticker}: {exc}"
-                )
-
-        # --------------------------------------------------------------------
-        # 3. TradingView
-        # --------------------------------------------------------------------
-
-        if shares is None:
-
-            try:
-
-                shares = tradingview.fetch_shares(
-                    ticker
-                )
-
-                if shares is not None and shares > 0:
-                    source = "TradingView"
-
-            except Exception as exc:
-
-                log.debug(
-                    f"TradingView failed for {ticker}: {exc}"
-                )
+            if shares is not None:
+                break
 
         # --------------------------------------------------------------------
         # Save result
@@ -1176,6 +1164,32 @@ def compute_flows(
 
         previous_row = prev.iloc[-1]
 
+        # Resumption after an outage is not a one-day flow.
+        gap_days = (
+            today
+            - pd.Timestamp(
+                previous_row["date"]
+            ).normalize()
+        ).days
+
+        if gap_days > MAX_FLOW_GAP_DAYS:
+
+            rows.append(
+                {
+                    "date": today,
+                    "ticker": ticker,
+                    "flow_usd": float("nan"),
+                    "flow_type": "estimated",
+                }
+            )
+
+            log.info(
+                f"  {ticker:6s}: prior Shares {gap_days}d earlier — "
+                f"flow suppressed"
+            )
+
+            continue
+
         try:
 
             prev_shares = int(
@@ -1489,6 +1503,25 @@ def main() -> None:
         f"({price_coverage:.1f}%)"
     )
 
+    # A run that only reached a small slice of the universe is a provider
+    # outage, not data. Refuse to write it and let the job go red.
+    # =========================================================================
+
+    coverage_ratio = (
+        len(today_shares) / len(ETF_TICKERS)
+        if ETF_TICKERS
+        else 0.0
+    )
+
+    if coverage_ratio < 0.50:
+
+        log.error(
+            f"Coverage {coverage_ratio:.0%} of the universe — "
+            f"providers are down, aborting without saving"
+        )
+
+        sys.exit(1)
+
     # =========================================================================
     # 4. Update Shares state
     # =========================================================================
@@ -1717,6 +1750,56 @@ def main() -> None:
             parents=True,
             exist_ok=True,
         )
+
+        # Merge instead of overwrite: a session where a provider is down
+        # must not delete the AUM of every ticker it failed on.
+        if AUM_FILE.exists():
+
+            try:
+
+                aum_old = pd.read_csv(
+                    AUM_FILE,
+                    parse_dates=["updated_date"],
+                )
+
+            except Exception as exc:
+
+                log.warning(
+                    f"Could not read existing AUM CSV: {exc}"
+                )
+
+                aum_old = pd.DataFrame(
+                    columns=AUM_COLUMNS
+                )
+
+            for col in AUM_COLUMNS:
+
+                if col not in aum_old.columns:
+                    aum_old[col] = pd.NA
+
+            aum_df = pd.concat(
+                [
+                    aum_old[AUM_COLUMNS],
+                    aum_df,
+                ],
+                ignore_index=True,
+            )
+
+            aum_df["updated_date"] = pd.to_datetime(
+                aum_df["updated_date"],
+                errors="coerce",
+            ).dt.normalize()
+
+            aum_df = (
+                aum_df
+                .sort_values("updated_date")
+                .drop_duplicates(
+                    subset=["ticker"],
+                    keep="last",
+                )
+                .sort_values("ticker")
+                .reset_index(drop=True)
+            )
 
         aum_df.to_csv(
             AUM_FILE,
