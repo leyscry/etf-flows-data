@@ -326,6 +326,59 @@ DATA_FILE = REPO_ROOT / "data" / "etf_shares.csv"
 FLOWS_FILE = REPO_ROOT / "data" / "etf_flows.csv"
 AUM_FILE = REPO_ROOT / "data" / "etf_aum.csv"
 
+# TradingView hard-caps symbol page loads from a single IP (about 60
+# distinct pages), then answers 403 for 10+ minutes. Every run therefore
+# works through a fixed request budget, trips a circuit breaker on the
+# first 403/429, and remembers which exchange hosts each ticker so that
+# a ticker costs one request instead of three.
+
+TV_EXCHANGE_FILE = REPO_ROOT / "data" / "tv_symbols.json"
+
+TV_WAVE_BUDGET = 50      # symbol page loads per wave
+TV_MAX_WAVES = 4         # hard stop, keeps a run well under an hour
+TV_RECOVERY_WAIT = 900   # seconds to wait for a 403 to lift
+
+
+def load_tv_exchanges() -> dict[str, str]:
+    """ticker -> exchange cache from the previous successful run."""
+
+    if not TV_EXCHANGE_FILE.exists():
+        return {}
+
+    try:
+        import json
+
+        data = json.loads(TV_EXCHANGE_FILE.read_text())
+
+        return {
+            str(k): str(v)
+            for k, v in data.items()
+            if isinstance(k, str) and isinstance(v, str)
+        }
+
+    except Exception as exc:
+        log.warning(f"Could not read {TV_EXCHANGE_FILE.name}: {exc}")
+        return {}
+
+
+def save_tv_exchanges(exchanges: dict[str, str]) -> None:
+
+    if not exchanges:
+        return
+
+    try:
+        import json
+
+        TV_EXCHANGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+        TV_EXCHANGE_FILE.write_text(
+            json.dumps(dict(sorted(exchanges.items())), indent=0)
+        )
+
+    except Exception as exc:
+        log.warning(f"Could not write {TV_EXCHANGE_FILE.name}: {exc}")
+
+
 
 # ============================================================================
 # Historical configuration
@@ -338,6 +391,11 @@ OVERLAP_DAYS = 30
 # sessions. After a provider outage the first row back would otherwise
 # book months of share changes as a single day of flow.
 MAX_FLOW_GAP_DAYS = 10
+
+# A session is only written when this much of the universe came back.
+# A half-empty session used to be committed and then flagged by the health
+# check afterwards; the floor makes the run fail before the write instead.
+MIN_WRITE_COVERAGE = 0.85
 
 
 # ============================================================================
@@ -559,28 +617,30 @@ def fetch_shares_today(
     records: list[dict] = []
     missing: list[str] = []
 
+    OFFICIAL = (
+        ("SSGA", ssga.fetch_shares),
+        ("iShares", ishares.fetch_shares),
+    )
+
+    resolved: dict[str, tuple[int, str]] = {}
+
+    # ------------------------------------------------------------------------
+    # Phase 1 — official fund pages.
+    #
+    # No rate limit here, so the whole universe gets its chance first. This
+    # is also what keeps TradingView demand below its page budget.
+    # ------------------------------------------------------------------------
+
     log.info(
-        f"Trying SSGA → iShares → TradingView "
+        f"Phase 1 — official providers (SSGA → iShares) "
         f"for all {len(tickers)} tickers …"
     )
 
     for ticker in tickers:
 
-        shares = None
-        source = None
+        for name, fetcher in OFFICIAL:
 
-        # --------------------------------------------------------------------
-        # 1. SSGA → 2. iShares → 3. TradingView
-        #
-        # Each provider gets a second chance: a single transient 403/timeout
-        # used to drop a ticker for the whole session.
-        # --------------------------------------------------------------------
-
-        for name, fetcher in (
-            ("SSGA", ssga.fetch_shares),
-            ("iShares", ishares.fetch_shares),
-            ("TradingView", tradingview.fetch_shares),
-        ):
+            value = None
 
             for attempt in range(2):
 
@@ -597,47 +657,147 @@ def fetch_shares_today(
                     value = None
 
                 if value is not None and value > 0:
-                    shares = value
-                    source = name
                     break
 
                 if attempt == 0:
-                    time.sleep(0.8)
+                    time.sleep(0.3)
 
-            if shares is not None:
+            if value is not None and value > 0:
+
+                resolved[ticker] = (int(value), name)
+
+                log.info(
+                    f"  {ticker:6s} → "
+                    f"{int(value):,} shares "
+                    f"({name})"
+                )
+
                 break
 
-        # --------------------------------------------------------------------
-        # Save result
-        # --------------------------------------------------------------------
+    pending = [t for t in tickers if t not in resolved]
 
-        if shares is not None and source is not None:
+    log.info(
+        f"Phase 1 coverage: "
+        f"{len(resolved)}/{len(tickers)} "
+        f"({len(resolved) / len(tickers) * 100:.1f}%) — "
+        f"{len(pending)} left for TradingView"
+    )
 
-            records.append(
-                {
-                    "date": today,
-                    "ticker": ticker,
-                    "shares": int(shares),
-                    "price": pd.NA,
-                    "price_date": pd.NaT,
-                    "source": source,
-                }
+    # ------------------------------------------------------------------------
+    # Phase 2 — TradingView, in budgeted waves.
+    #
+    # A wave stops at TV_WAVE_BUDGET requests (or at the first 403/429). If it
+    # tripped the breaker, wait for the block to lift and continue with the
+    # tickers that are still missing instead of logging "NOT FOUND" for all of
+    # them and moving on.
+    # ------------------------------------------------------------------------
+
+    tv_exchanges = load_tv_exchanges()
+
+    for wave in range(1, TV_MAX_WAVES + 1):
+
+        if not pending:
+            break
+
+        tradingview.configure(
+            budget=TV_WAVE_BUDGET,
+            exchanges=tv_exchanges,
+        )
+
+        log.info(
+            f"Phase 2 — wave {wave}/{TV_MAX_WAVES}: "
+            f"TradingView budget {TV_WAVE_BUDGET} requests, "
+            f"{len(pending)} ticker(s) pending"
+        )
+
+        still: list[str] = []
+
+        for ticker in pending:
+
+            if tradingview.is_blocked() or tradingview.budget_left() <= 0:
+
+                still.append(ticker)
+                continue
+
+            try:
+
+                value = tradingview.fetch_shares(ticker)
+
+            except Exception as exc:
+
+                log.debug(
+                    f"TradingView failed for {ticker}: {exc}"
+                )
+
+                value = None
+
+            if value is not None and value > 0:
+
+                resolved[ticker] = (int(value), "TradingView")
+
+                log.info(
+                    f"  {ticker:6s} → "
+                    f"{int(value):,} shares "
+                    f"(TradingView)"
+                )
+
+            else:
+
+                still.append(ticker)
+
+        save_tv_exchanges(tv_exchanges)
+
+        pending = still
+
+        if not pending:
+            break
+
+        if tradingview.is_blocked():
+
+            log.warning(
+                f"TradingView rate-limited (403/429) during wave {wave}; "
+                f"waiting up to {TV_RECOVERY_WAIT // 60} min for recovery"
             )
 
-            log.info(
-                f"  {ticker:6s} → "
-                f"{int(shares):,} shares "
-                f"({source})"
-            )
+            if not tradingview.wait_for_recovery(timeout=TV_RECOVERY_WAIT):
+
+                log.error(
+                    f"TradingView stayed blocked — deferring "
+                    f"{len(pending)} ticker(s) to the next run"
+                )
+
+                break
 
         else:
 
-            missing.append(ticker)
+            # Budget spent without a hard block: let the edge cool off.
+            time.sleep(30)
 
-            log.warning(
-                f"  {ticker:6s} → "
-                f"shares outstanding NOT FOUND"
-            )
+    # ------------------------------------------------------------------------
+    # Build records in universe order
+    # ------------------------------------------------------------------------
+
+    for ticker in tickers:
+
+        hit = resolved.get(ticker)
+
+        if hit is None:
+
+            missing.append(ticker)
+            continue
+
+        shares, source = hit
+
+        records.append(
+            {
+                "date": today,
+                "ticker": ticker,
+                "shares": int(shares),
+                "price": pd.NA,
+                "price_date": pd.NaT,
+                "source": source,
+            }
+        )
 
     # ------------------------------------------------------------------------
     # Coverage
@@ -1435,6 +1595,35 @@ def main() -> None:
 
         session_date = market_date_et()
 
+    # -------------------------------------------------------------------------
+    # Never move the state backwards.
+    #
+    # A lagging price feed (or a run before the T+1 bar appears) resolves the
+    # session date to a session that is already complete. Stamping today's
+    # share counts onto it would silently rewrite that session's flows with
+    # mismatched snapshots — abort instead, loudly.
+    # -------------------------------------------------------------------------
+
+    latest_state_date = (
+        pd.to_datetime(existing["date"], errors="coerce").max()
+        if not existing.empty
+        else pd.NaT
+    )
+
+    if (
+        pd.notna(latest_state_date)
+        and session_date < pd.Timestamp(latest_state_date).normalize()
+    ):
+
+        log.error(
+            f"Session date {session_date.date()} is older than the newest "
+            f"stored session {pd.Timestamp(latest_state_date).date()} — "
+            f"the price feed is lagging. Aborting WITHOUT writing so the "
+            f"finished session is not overwritten."
+        )
+
+        sys.exit(1)
+
     # Shares Outstanding published before the session date can only
     # belong to an earlier session. Never stamp with the run date.
     today_shares["date"] = session_date
@@ -1513,11 +1702,13 @@ def main() -> None:
         else 0.0
     )
 
-    if coverage_ratio < 0.50:
+    if coverage_ratio < MIN_WRITE_COVERAGE:
 
         log.error(
-            f"Coverage {coverage_ratio:.0%} of the universe — "
-            f"providers are down, aborting without saving"
+            f"Coverage {coverage_ratio:.1%} of the universe is below "
+            f"the {MIN_WRITE_COVERAGE:.0%} write floor — providers are "
+            f"down or rate-limited. Aborting WITHOUT saving; a partial "
+            f"session is worse than a red run."
         )
 
         sys.exit(1)
