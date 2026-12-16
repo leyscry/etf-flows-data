@@ -1,34 +1,26 @@
-import re, json, requests, datetime
+"""Temp: probe TradingView quota window from a runner IP."""
+import re, time, requests, datetime
+
 UA={"User-Agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36","Accept-Language":"en-US,en;q=0.9"}
-S=["VOO","EWH","BND","GBTC","IAU","VTIP","SGOV","EFA","EWT","ZCSH"]
-print("=== A. TradingView symbol page ===")
-for t in S:
+T="KBA EWH EWT EWY INDY EPI VNM EIDO THD EWS EWM EWW ECH ILF VWO EMXC KSA UAE IAU SIVR USO BNO XOP OIH UNG FCG CPER COPX DBC PDBC SGOV BIL IEI VGIT TLH VGLT IGSB IGIB VCSH VCIT JNK USHY VTIP SCHP MUB VTEB BND BNDX IAGG BWX IGOV VWOB EMLC FBTC GBTC ARKB BITB ETHA FETH ETHE BSOL VSOL GSOL ZCSH VOO QQQ".split()
+
+t0=time.time()
+codes=[]
+for i,t in enumerate(T,1):
+    st=None
     for ex in ("AMEX","NASDAQ","NYSE"):
-        u=f"https://www.tradingview.com/symbols/{ex}-{t}/"
         try:
-            r=requests.get(u,headers=UA,timeout=20)
+            r=requests.get(f"https://www.tradingview.com/symbols/{ex}-{t}/",headers=UA,timeout=20)
+            st=r.status_code
+            has=bool(re.search(r'"shares_outstanding"\s*:\s*\d',r.text))
         except Exception as e:
-            print(f"{t} {ex} EXC {type(e).__name__}"); continue
-        keys=re.findall(r'"?(?:shares_outstanding|sharesOutstanding|total_shares_outstanding)"?\s*:',r.text)
-        ttl=re.search(r"<title>(.*?)</title>",r.text,re.S)
-        print(f"{t:5s} {ex:6s} status={r.status_code} len={len(r.text):7d} keys={set(keys)} title={(ttl.group(1).strip()[:70] if ttl else '')}")
-        if keys: break
-
-print("\n=== B. scanner.tradingview.com batch API ===")
-try:
-    body={"symbols":{"tickers":[f"AMEX:{t}" for t in S]+["NASDAQ:QQQ","AMEX:SPY"],"query":{"types":[]}},"columns":["name","description","total_shares_outstanding","close"]}
-    r=requests.post("https://scanner.tradingview.com/america/scan",headers={**UA,"Content-Type":"application/json"},json=body,timeout=25)
-    print("status",r.status_code,"len",len(r.text))
-    print(r.text[:1500])
-except Exception as e:
-    print("EXC",type(e).__name__,e)
-
-print("\n=== C. yfinance freshness ===")
-try:
-    import yfinance as yf
-    d=yf.download("SPY",period="7d",interval="1d",progress=False,auto_adjust=False)
-    print(d.tail(4).to_string())
-    print("max date:",d.index.max())
-except Exception as e:
-    print("EXC",type(e).__name__,e)
-print("utc now",datetime.datetime.utcnow().isoformat())
+            st=f"EXC:{type(e).__name__}"; has=False
+        if isinstance(st,int) and st==200:
+            break
+    codes.append((i,t,ex,st,has))
+    print(f"{i:3d} {t:6s} {ex:6s} {st} shares={has} t={time.time()-t0:.0f}s", flush=True)
+    if st==429 or (isinstance(st,int) and st>=500):
+        print("  -> blocked-ish, sleeping 60s then retry same ticker", flush=True)
+        time.sleep(60)
+        r=requests.get(f"https://www.tradingview.com/symbols/AMEX-{t}/",headers=UA,timeout=20)
+        print(f"  -> after 60s: {r.status_code} shares={bool(re.search(r'\"shares_outstanding\"\\s*:\\s*\\d',r.text))}", flush=True)
