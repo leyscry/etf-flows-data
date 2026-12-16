@@ -14,6 +14,10 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    # TradingView rate-limits after ~60 symbol pages and then 403s for a
+    # while; collect.py pauses and resumes in waves, so a full run can take
+    # 20-45 minutes. Anything beyond this is a hang, not a slow provider.
+    timeout-minutes: 75
     permissions:
       contents: write
 
@@ -32,6 +36,11 @@ jobs:
       - name: Install dependencies
         run: pip install --quiet yfinance pandas requests beautifulsoup4
 
+      # Exits non-zero WITHOUT writing when:
+      #   * the price feed resolves a session older than the stored state, or
+      #   * coverage came in below MIN_WRITE_COVERAGE (85% of the universe).
+      # In both cases the commit step is skipped on purpose: a red run with
+      # intact data beats a green run with a half-empty session.
       - name: Collect ETF data
         run: python etf_scraper/collect.py
 
@@ -39,7 +48,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "data: update ETF flows, AUM, shares [skip ci]"
-          file_pattern: data/etf_shares.csv data/etf_flows.csv data/etf_aum.csv
+          file_pattern: data/etf_shares.csv data/etf_flows.csv data/etf_aum.csv data/tv_symbols.json
 
       # Runs after the commit on purpose: the data is saved either way,
       # and a red run is the alarm that a provider went dark.
